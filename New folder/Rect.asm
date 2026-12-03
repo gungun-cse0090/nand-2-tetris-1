@@ -1,0 +1,34 @@
+// Draws a simple rectangle 16 screen words wide and 10 rows tall.
+// R0 contains the number of rows. This program uses 16 words per row.
+    @10
+    D=A
+    @R0
+    M=D
+    @SCREEN
+    D=A
+    @ptr
+    M=D
+(ROW)
+    @16
+    D=A
+    @count
+    M=D
+(WORD)
+    @ptr
+    A=M
+    M=-1
+    @ptr
+    M=M+1
+    @count
+    M=M-1
+    D=M
+    @WORD
+    D;JGT
+    @R0
+    M=M-1
+    D=M
+    @ROW
+    D;JGT
+(END)
+    @END
+    0;JMP
